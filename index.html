@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>M. Durga Devi | Portfolio</title>
+
+<style>
+/* =======================
+   THEME VARIABLES
+======================= */
+:root{
+    --bg:#0f172a;
+    --text:#ffffff;
+    --card:#1e293b;
+    --accent:#38bdf8;
+}
+
+.light{
+    --bg:#f1f5f9;
+    --text:#0f172a;
+    --card:#ffffff;
+    --accent:#2563eb;
+}
+
+/* =======================
+   GLOBAL
+======================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.4s;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+    background:rgba(0,0,0,0.2);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav h1{
+    color:var(--accent);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:15px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:var(--text);
+}
+
+nav ul li a:hover{
+    color:var(--accent);
+}
+
+/* mobile menu */
+.menu{
+    display:none;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* =======================
+   HERO
+======================= */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:40px;
+    color:var(--accent);
+}
+
+.hero p{
+    font-size:18px;
+    margin-top:10px;
+    opacity:0.8;
+}
+
+.btn{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    background:var(--accent);
+    color:white;
+    cursor:pointer;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* =======================
+   SECTIONS
+======================= */
+section{
+    padding:80px 20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.title{
+    text-align:center;
+    color:var(--accent);
+    margin-bottom:30px;
+}
+
+/* cards */
+.card{
+    background:var(--card);
+    padding:20px;
+    border-radius:10px;
+    margin:10px 0;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* skills */
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+}
+
+.skill{
+    background:var(--accent);
+    color:white;
+    padding:8px 15px;
+    border-radius:20px;
+}
+
+/* contact */
+.contact p{
+    text-align:center;
+    margin:8px 0;
+}
+
+/* footer */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#00000033;
+}
+
+/* buttons fixed */
+.theme-btn{
+    position:fixed;
+    bottom:80px;
+    right:20px;
+    padding:10px;
+    border:none;
+    border-radius:50%;
+    background:var(--accent);
+    cursor:pointer;
+}
+
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:12px;
+    border-radius:50%;
+    text-decoration:none;
+    font-size:20px;
+}
+
+/* animation */
+.hidden{
+    opacity:0;
+    transform:translateY(30px);
+    transition:0.6s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* responsive */
+@media(max-width:768px){
+    nav ul{
+        display:none;
+        flex-direction:column;
+        background:var(--card);
+        position:absolute;
+        top:60px;
+        right:10px;
+        padding:10px;
+    }
+
+    nav ul.active{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero h2{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <h1>Durga Devi</h1>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <ul id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <h2 id="typing"></h2>
+    <p>AI & Data Science Student | Frontend Developer</p>
+
+    <button class="btn" onclick="window.open('#about')">Explore</button>
+    <button class="btn" onclick="downloadCV()">Download CV</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+    <h2 class="title">About Me</h2>
+    <div class="card">
+        I am M. Durga Devi, an AI & Data Science student at Sardar Raja College of Engineering.
+        I am passionate about web development and frontend technologies.
+        I love building interactive and responsive websites and continuously improving my skills.
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="hidden">
+    <h2 class="title">Education</h2>
+    <div class="card">
+        <h3>B.Tech AI & Data Science</h3>
+        <p>Sardar Raja College of Engineering</p>
+        <p>3rd Year | 2027</p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="hidden">
+    <h2 class="title">Skills</h2>
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="hidden">
+    <h2 class="title">Experience</h2>
+    <div class="card">
+        1-month internship in college program.
+        Learned frontend development and web programming basics.
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact hidden">
+    <h2 class="title">Contact</h2>
+    <p>Email: durgadevimurugan774@gmail.com</p>
+    <p>Phone: 8778839958</p>
+    <p>Location: Papanasam, Tirunelveli</p>
+</section>
+
+<footer>
+    © 2026 Durga Devi Portfolio
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<button class="theme-btn" onclick="toggleTheme()">🌓</button>
+
+<a class="whatsapp" href="https://wa.me/918778839958" target="_blank">💬</a>
+
+<script>
+
+/* =====================
+   MENU
+===================== */
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("active");
+}
+
+/* =====================
+   THEME
+===================== */
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+/* =====================
+   TYPING EFFECT
+===================== */
+let text = "Hi, I'm M. Durga Devi";
+let i = 0;
+
+function type(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 100);
+    }
+}
+type();
+
+/* =====================
+   SCROLL ANIMATION
+===================== */
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+    observer.observe(el);
+});
+
+/* =====================
+   DOWNLOAD CV
+===================== */
+function downloadCV(){
+    const a = document.createElement("a");
+    const file = new Blob(["Durga Devi - AI&DS Student Resume"], {type:"text/plain"});
+    a.href = URL.createObjectURL(file);
+    a.download = "Durga_Devi_CV.txt";
+    a.click();
+}
+
+</script>
+
+</body>
+</html>
